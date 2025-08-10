@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6200EE"/>
+  <title>Baccarat Predictor PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+  <h1>Baccarat Predictor</h1>
+</header>
+<main>
+  <section id="home-screen">
+    <label>Backend URL:</label>
+    <input id="backend-url" type="text" placeholder="http://192.168.x.x:5000">
+    <button onclick="saveBackendUrl()">Save Backend URL</button>
+    <p id="status"></p>
+    <nav>
+      <button onclick="showScreen('upload-screen')">Upload History</button>
+      <button onclick="showScreen('train-screen')">Train Model</button>
+      <button onclick="showScreen('predict-screen')">Predict</button>
+      <button onclick="showScreen('models-screen')">List Models</button>
+      <button onclick="showScreen('charts-screen')">Training Charts</button>
+    </nav>
+  </section>
+
+  <section id="upload-screen" class="hidden">
+    <h2>Upload History</h2>
+    <textarea id="upload-history" placeholder="P B P T"></textarea>
+    <button onclick="uploadHistory()">Upload</button>
+    <p id="upload-result"></p>
+    <button onclick="showScreen('home-screen')">Back</button>
+  </section>
+
+  <section id="train-screen" class="hidden">
+    <h2>Train Model</h2>
+    <textarea id="train-history" placeholder="P B P T"></textarea>
+    <input id="seq-len" type="number" value="5" placeholder="Sequence Length">
+    <select id="model-type">
+      <option value="lstm">LSTM</option>
+      <option value="gru">GRU</option>
+      <option value="dense">Dense</option>
+      <option value="hybrid">Hybrid</option>
+      <option value="transformer">Transformer</option>
+    </select>
+    <input id="units" type="number" value="64" placeholder="Units">
+    <input id="layers" type="number" value="2" placeholder="Layers">
+    <input id="epochs" type="number" value="20" placeholder="Epochs">
+    <input id="batch" type="number" value="32" placeholder="Batch">
+    <button onclick="trainModel()">Train</button>
+    <p id="train-result"></p>
+    <button onclick="showScreen('home-screen')">Back</button>
+  </section>
+
+  <section id="predict-screen" class="hidden">
+    <h2>Predict</h2>
+    <textarea id="predict-history" placeholder="P B P"></textarea>
+    <input id="predict-seq-len" type="number" value="5" placeholder="Seq Len">
+    <button onclick="predict()">Predict</button>
+    <p id="predict-result"></p>
+    <button onclick="showScreen('home-screen')">Back</button>
+  </section>
+
+  <section id="models-screen" class="hidden">
+    <h2>Models</h2>
+    <button onclick="listModels()">Refresh</button>
+    <pre id="models-list"></pre>
+    <button onclick="showScreen('home-screen')">Back</button>
+  </section>
+
+  <section id="charts-screen" class="hidden">
+    <h2>Training Charts</h2>
+    <canvas id="trainChart" width="400" height="200"></canvas>
+    <button onclick="loadCharts()">Load Charts</button>
+    <button onclick="showScreen('home-screen')">Back</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
